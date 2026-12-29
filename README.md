@@ -34,6 +34,8 @@ To sign in from every device, connect a Firebase project of your own: [cloud/REA
 
 ## Development
 
+Node.js 24 or later. Older versions lack the Web Locks that the account tests need.
+
 ```
 npm ci
 npm run dev            # http://127.0.0.1:5191
