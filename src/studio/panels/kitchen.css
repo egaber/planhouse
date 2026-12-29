@@ -1,0 +1,49 @@
+.islandMap .handled{cursor:grab}
+.islandMap .handled[data-held=true]{cursor:grabbing}
+.islandMap .stool{cursor:pointer;outline:none}
+.islandMap .stool circle{fill:var(--cp-surface);stroke:var(--cp-border-strong);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.islandMap .stool text{stroke:none;fill:var(--cp-text)}
+.islandMap .stool[aria-pressed=true] circle{fill:var(--cp-accent);stroke:var(--cp-accent)}
+.islandMap .stool[aria-pressed=true] text{fill:var(--cp-accent-fg)}
+.islandMap .stool:focus-visible circle{stroke:var(--cp-text);stroke-width:2.6}
+.stoolRow{display:grid;gap:4px}
+.stoolKeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stoolKeys [aria-pressed=true]{color:var(--cp-accent);border-color:var(--cp-accent)}
+.islandEnd,.counterRow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--cp-text-muted);font-variant-numeric:tabular-nums}
+.counterRow .arrPlain{display:inline-flex;align-items:center;gap:6px}
+.counterRow svg.lucide{width:15px;height:15px}
+.arrOwn{font-size:12px;color:var(--cp-text-muted)}
+
+.counterView{touch-action:pan-y;max-height:min(236px,30dvh)}
+.counterView .wall{fill:var(--cp-surface)}
+.counterView .floor{stroke:var(--cp-text);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.counterView :is(.window,.cupboards,.base,.unit) :is(rect,path){vector-effect:non-scaling-stroke;stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
+.counterView .window rect{fill:color-mix(in srgb,var(--cp-accent) 12%,var(--cp-surface));stroke:var(--cp-accent)}
+.counterView .window path{stroke:var(--cp-accent);fill:none}
+.counterView .window[data-door=true] rect{stroke-dasharray:5 4;fill:none}
+.counterView :is(.cupboards,.base) :is(rect,path){fill:none;stroke:color-mix(in srgb,var(--cp-border-strong) 60%,var(--cp-surface))}
+.counterView .base rect{fill:var(--cp-surface-soft)}
+.counterView .cupboards rect{fill:var(--cp-surface-soft);fill-opacity:.6}
+.counterView .base .plinth{fill:color-mix(in srgb,var(--cp-text) 22%,var(--cp-surface));stroke:none}
+.counterView .base .desk{fill:color-mix(in srgb,var(--cp-text) 30%,var(--cp-surface));stroke:none}
+.counterView .unit{cursor:grab;outline:none;touch-action:none}
+.counterView .unit[data-held=true]{cursor:grabbing}
+.counterView .unit .body{fill:transparent;stroke:none}
+.counterView .unit .case{fill:var(--cp-surface-soft);stroke:var(--cp-border-strong)}
+.counterView .unit .front{fill:var(--cp-surface);stroke:var(--cp-border-strong)}
+.counterView .unit path{fill:none;stroke:var(--cp-text-muted)}
+.counterView .unit .steel{fill:color-mix(in srgb,var(--cp-text-muted) 45%,var(--cp-surface));stroke:none}
+.counterView .unit .glass{fill:color-mix(in srgb,var(--cp-text) 62%,var(--cp-surface));stroke:none}
+.counterView .unit:is(:hover,:focus-visible,[data-held=true]) :is(.front,.case){stroke:var(--cp-accent)}
+.counterView .unit:is(:focus-visible,[data-held=true]) :is(.front,.case){stroke-width:2;fill:color-mix(in srgb,var(--cp-accent) 9%,var(--cp-surface))}
+.counterView .unit:is(:hover,:focus-visible,[data-held=true]) text{fill:var(--cp-accent)}
+.counterView .free{fill:var(--cp-text-muted)}
+.arrChips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.arrChips button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:34px;padding:4px;font-size:12px;font-weight:600;color:var(--cp-text-muted);white-space:nowrap}
+.arrChips [aria-pressed=true]{color:var(--cp-accent);border-color:var(--cp-accent);background:var(--cp-accent-soft)}
+.arrChips svg.lucide{width:14px;height:14px;flex:none}
+.arrSwitch{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 10px 4px 6px;font-size:12px;font-weight:600;color:var(--cp-text)}
+.arrSwitch i{display:block;width:30px;padding:3px;border-radius:10px;background:var(--cp-border-strong)}
+.arrSwitch i::after{content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--cp-surface)}
+.arrSwitch[aria-checked=true] i{background:var(--cp-accent)}
+.arrSwitch[aria-checked=true] i::after{margin-left:auto;background:var(--cp-accent-fg)}

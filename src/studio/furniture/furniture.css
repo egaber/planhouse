@@ -1,0 +1,190 @@
+/* The furniture and window editors: the picture or the plan on the left, and a panel beside it. */
+.app[data-editor=model]{grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr) clamp(300px,24vw,340px)}
+.app[data-editor=model]>.mast,.app[data-editor=model]>.dock,.app[data-editor=model]>.viewport>:not(.scene,.marks,.toast,.joystick){display:none!important}
+.app[data-editor=model]>.viewport,.editSurface{grid-row:2;grid-column:1;position:relative;min-width:0;min-height:0;overflow:hidden}
+.app[data-editor=model]:has(.editSurface[data-view=plan])>.viewport{visibility:hidden}
+.app[data-editor=model]>.viewport .scene,.app[data-editor=model]>.viewport .marks{height:100%;inset:0}
+.app[data-editor=model]>.viewport .joystick{bottom:64px}
+
+.editHeader{grid-row:1;grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:12px 20px;border-bottom:1px solid var(--cp-border)}
+.editTitle{display:flex;align-items:center;gap:10px;margin-right:12px;white-space:nowrap}
+.editTitle h2{font-size:20px}
+.editTitle svg.lucide{color:var(--cp-accent);width:24px;height:24px}
+.editHeader select,.editPanel select{min-width:0;height:38px;padding:0 10px;font-size:14px;font-weight:600;border:1px solid var(--cp-border);background:var(--cp-surface);border-radius:.625rem;text-overflow:ellipsis}
+.editView{margin:auto}
+.editHeader .finishEditing{margin-left:4px;padding-inline:18px;white-space:nowrap}
+.editHeader .iconButton:disabled{opacity:.4}
+
+.editSurface{pointer-events:none;z-index:1}
+.editSurface>*{pointer-events:auto}
+.editSurface>:is(.editStatus,.pv-north,.pv-scale){pointer-events:none}
+.editSurface[data-view=plan]{background:var(--cp-bg)}
+.editSurface button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;font-size:13px;font-weight:600;touch-action:manipulation}
+.lookTools{position:absolute;left:16px;top:12px;box-shadow:0 1px 4px color-mix(in srgb,var(--cp-text) 10%,transparent)}
+.editSurface .lookTools{background:var(--cp-panel-strong)}
+.editSurface .lookTools button{background:none;border-color:transparent;padding:6px 12px}
+.editSurface .lookTools button[aria-pressed=true]{background:var(--cp-surface);border-color:color-mix(in srgb,var(--cp-accent) 60%,var(--cp-surface));color:var(--cp-text)}
+.mapZoom{position:absolute;right:16px;top:12px;display:flex;gap:2px;padding:3px;border:1px solid var(--cp-border);border-radius:.625rem;background:var(--cp-panel-strong);box-shadow:0 1px 4px color-mix(in srgb,var(--cp-text) 10%,transparent)}
+.mapZoom button{width:38px;border:0;padding:0;background:none}
+.editSurface .pv-north{top:66px;right:14px}
+.editStatus{position:absolute;left:50%;bottom:14px;translate:-50% 0;width:max-content;max-width:min(640px,calc(100% - 28px));padding:8px 14px;border:1px solid var(--cp-border);border-radius:.625rem;background:var(--cp-panel-strong);color:var(--cp-text-muted);font-size:13px;line-height:1.4;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 1px 4px color-mix(in srgb,var(--cp-text) 10%,transparent)}
+.editStatus.conflict{color:var(--cp-danger);border-color:currentColor;font-weight:600}
+.editStatus b{color:var(--cp-danger);font-weight:600}
+.editSurface[data-view=plan] .editStatus{max-width:min(640px,calc(100% - 230px))}
+.editEmpty{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--cp-text-muted)}
+
+/* On the plan. Lines keep their width at every zoom. */
+.editPlan{position:absolute;inset:0}
+.editPlan:focus-visible{outline:none!important}
+.editPlan[data-keys]:focus-visible{outline:2px solid var(--cp-accent)!important;outline-offset:-3px}
+.editPlan :is(.planEdge,.planClash,.planOpening,.planTurn *,.planEdgeKnob){vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none}
+.planEdge{fill:var(--cp-highlight);stroke:var(--cp-accent);stroke-width:2}
+.planEdge.faint{fill:none;stroke-width:1.4;stroke-dasharray:4 3}
+.planEdge.before{fill:none;stroke:var(--cp-text-muted);stroke-width:1.3;stroke-dasharray:5 4}
+.planEdge.blocked{stroke:var(--cp-danger);fill:color-mix(in srgb,var(--cp-danger) 12%,transparent)}
+.planClash{fill:color-mix(in srgb,var(--cp-danger) 14%,transparent);stroke:var(--cp-danger);stroke-width:1.2;stroke-dasharray:4 3}
+.planTurn path{stroke:var(--cp-accent);stroke-width:1.6}
+.planTurn circle{fill:var(--cp-surface);stroke:var(--cp-accent);stroke-width:2}
+.planTurn text{fill:var(--cp-accent);font-weight:600;text-anchor:middle}
+.planEdgeKnob{fill:var(--cp-surface);stroke:var(--cp-accent);stroke-width:2.2}
+.planOpening{fill:var(--cp-accent-soft);stroke:var(--cp-accent);stroke-width:1.1}
+.planOpening.over{fill:var(--cp-highlight);stroke-width:2}
+.planOpening.chosen{fill:color-mix(in srgb,var(--cp-accent) 26%,transparent);stroke-width:2.2}
+.planOpening.gone{fill:none;stroke:var(--cp-danger);stroke-dasharray:5 4}
+
+/* In the picture. */
+.marks .markLines .pieceEdge{stroke:var(--cp-accent);stroke-width:2.4}
+.marks .markLines .pieceEdge.faint{stroke-width:1.8;stroke-dasharray:5 5}
+.marks .markLines .pieceEdge.blocked,.marks .markLines .clashEdge{stroke:var(--cp-danger)}
+.marks .markLines .clashEdge{stroke-width:1.6;stroke-dasharray:5 5}
+.marks .markLines .openEdge{stroke:var(--cp-accent);stroke-width:1.5;opacity:.75}
+.marks .markLines .turnStem{stroke:var(--cp-accent);stroke-width:1.8}
+.marks .markLines .edgeKnob{fill:var(--cp-surface);stroke:var(--cp-accent);stroke-width:2.4}
+.marks .turnTag{display:grid;place-items:center;width:26px;height:26px;padding:0 0 1px;border:2px solid var(--cp-accent);border-radius:50%;color:var(--cp-accent);font-size:16px;line-height:1}
+
+.editPanel{grid-row:2;grid-column:2;display:flex;flex-direction:column;gap:16px;padding:16px 20px 20px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;border-left:1px solid var(--cp-border);font-size:13px}
+.editPanel>section{display:flex;flex-direction:column;gap:10px;min-width:0}
+.editPanel>section+section{border-top:1px solid var(--cp-border);padding-top:16px}
+.editPanel h3{font-weight:650;text-transform:uppercase}
+.editPanel p{color:var(--cp-text-muted);font-size:12.5px}
+.editPanel button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:7px 6px;font-size:13px;font-weight:600;touch-action:manipulation}
+.editPanel button svg.lucide{width:16px;height:16px}
+.editPanel .seg button,.editPair button,.pieceChoice select{flex:1;min-width:0}
+.editPanel .elementType{flex-shrink:0;position:sticky;top:-16px;z-index:2;margin:-4px 0;background:var(--cp-surface-soft);box-shadow:0 0 0 5px var(--paper)}
+.editPair,.pieceChoice{display:flex;gap:6px;min-width:0}
+.pieceChoice .iconButton,.pieceChoice .primary{flex:none;min-height:38px}
+.pieceChoice .primary{padding-inline:14px}
+.pieceSize{display:flex;justify-content:space-between;gap:12px;color:var(--cp-text-muted);font-variant-numeric:tabular-nums}
+.pieceSize b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--cp-text)}
+.clashes{display:grid;gap:4px;margin:0;padding:8px 10px;list-style:none;border-radius:.625rem;background:color-mix(in srgb,var(--cp-danger) 9%,transparent);color:var(--cp-danger);font-size:12.5px;font-weight:600}
+.clashes li{display:flex;gap:7px}
+.clashes svg.lucide{width:15px;height:15px;margin-top:1px}
+.editTurn{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px}
+.editTurn .editNumber{flex-direction:row;align-items:center;gap:6px}
+.editMove{display:flex;align-items:center;gap:14px}
+.editMove .nudge{grid-template:repeat(3,34px)/repeat(3,36px);gap:3px}
+.editMove .nudge button{padding:0;min-height:0}
+.stepControls{flex:1;display:grid;gap:7px;min-width:0;color:var(--cp-text-muted);font-size:12px;font-variant-numeric:tabular-nums}
+.stepControls .seg button{min-height:32px;padding:4px}
+.stepControls .seg button::after{content:"cm";font-size:10px;font-weight:500;margin-left:-3px}
+.editPanel .removeElement,.editPanel .takeOut{color:var(--cp-danger)}
+.editPanel .bringBack{color:var(--cp-accent)}
+.editPanel button.takeOut:not(.iconButton){border-style:dashed}
+
+.editNumber{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12px;font-weight:600;color:var(--cp-text-muted)}
+.editNumber>span+span{display:flex;align-items:center;min-width:0;flex:1;padding-right:8px;border:1px solid var(--cp-border);border-radius:.625rem;background:var(--cp-surface)}
+.editNumber>span+span:focus-within{border-color:var(--cp-accent);box-shadow:0 0 0 1px var(--cp-accent)}
+.editNumber input{box-sizing:border-box;width:100%;min-width:0;height:34px;padding:4px 0 4px 9px;border:0;outline:none;background:none;color:var(--cp-text);font:inherit;font-size:14px;font-variant-numeric:tabular-nums;appearance:textfield}
+.editNumber input::-webkit-inner-spin-button{appearance:none}
+.editNumber input:disabled{opacity:.55}
+.editNumber small{font-size:12px;font-weight:400}
+.apertureSizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+
+:is(.pieceList,.addedPieces,.pieceList ul,.addedPieces ul,.furnish,.addWhere){display:grid;grid-template-columns:minmax(0,1fr)}
+.pieceList{gap:10px}
+.pieceList h4,.addedPieces h4{margin:0 0 3px;font-size:12px;font-weight:650;color:var(--cp-text-muted)}
+.pieceList h4 button{width:100%;min-height:28px;padding:2px 8px;justify-content:space-between;border:0;background:none;color:inherit;font-size:12px;font-weight:650}
+.pieceList h4 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.pieceList h4>span{display:block;padding:4px 8px}
+.pieceList h4 small{font-weight:500}
+.pieceList ul,.addedPieces ul{gap:2px;margin:0;padding:0;list-style:none}
+.pieceList li,.addedPieces li{display:flex;gap:4px}
+.pieceList li>button:first-child,.addedPieces li>button:first-child{flex:1;min-width:0;min-height:34px;padding:5px 8px;border-color:transparent;background:none;font-weight:500;text-align:left}
+.pieceList li>button:first-child:hover,.addedPieces li>button:first-child:hover{background:var(--cp-surface-soft)}
+.pieceList li>button[aria-pressed=true]{background:var(--cp-accent-soft);border-color:color-mix(in srgb,var(--cp-accent) 45%,transparent);color:var(--cp-accent);font-weight:600}
+.pieceList li>button>span,.addedPieces li>button>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pieceList li small,.addedPieces li small{font-size:11.5px;font-weight:400;color:var(--cp-text-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pieceList li i{display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:var(--cp-accent);vertical-align:middle}
+.pieceList li svg.lucide-triangle-alert{color:var(--cp-danger)}
+.pieceList li[data-gone]>button:first-child>span{text-decoration:line-through;color:var(--cp-text-muted)}
+.editPanel :is(.pieceList,.addedPieces) .iconButton{width:34px;min-height:34px;flex:none}
+
+.furnish{gap:10px}
+.furnishWhere{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.furnishWhere label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--cp-text-muted)}
+.furnishWhere select{width:100%;color:var(--cp-text)}
+.goods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.editPanel .goods button{position:relative;display:grid;grid-template-rows:64px auto auto;justify-items:center;align-items:center;gap:2px;padding:8px 6px;font-size:12px;line-height:1.25}
+.goods svg:not(.lucide){width:100%;height:100%;min-height:0}
+.goods small{font-size:11px;font-weight:400;color:var(--cp-text-muted);font-variant-numeric:tabular-nums}
+.editPanel .goods svg.lucide{position:absolute;right:5px;top:5px;width:14px;height:14px;color:var(--cp-accent)}
+.editPanel .goods button:hover{border-color:var(--cp-accent)}
+.addedPieces{gap:6px;padding-top:8px;border-top:1px solid var(--cp-border)}
+
+.elevationCard{padding:4px 8px;border:1px solid var(--cp-border);border-radius:.625rem;background:var(--cp-surface)}
+.elevation{display:block;width:100%;height:auto;max-height:118px}
+.elevation .wallFace{fill:var(--cp-surface-soft)}
+.elevation .wallEdge{fill:none;stroke:var(--cp-border-strong);stroke-width:1.4}
+.elevation .otherPane{fill:none;stroke:var(--cp-border-strong);stroke-width:1}
+.elevation .ownPane{stroke:var(--cp-accent);stroke-width:1.8}
+.elevation .shine{fill:none;stroke:var(--cp-border-strong);stroke-width:1.2}
+.elevation .chain path{fill:none;stroke:var(--cp-text-muted);stroke-width:.8}
+.elevation .chain text{font-size:8.5px;text-anchor:middle;fill:var(--cp-text-muted);font-variant-numeric:tabular-nums}
+.elevationCard>div{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px;font-size:12px;color:var(--cp-text-muted);font-variant-numeric:tabular-nums}
+.elevationCard>div>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.elevationCard>div b{font-weight:600;color:var(--cp-text)}
+.editPanel .elevationCard button{flex:none;min-height:28px;padding:3px 8px;border:0;background:none;color:var(--cp-accent);font-size:12.5px}
+.editPanel .elevationCard button:hover{background:var(--cp-accent-soft)}
+.editPanel .glassPicker button{flex-direction:column;gap:4px}
+.glassPicker i{width:30px;height:16px;border:1px solid currentColor;border-radius:3px;background:var(--cp-surface)}
+.glassPicker [data-glass=frosted]{background:var(--cp-border)}
+.glassPicker [data-glass=reeded]{background:repeating-linear-gradient(90deg,var(--cp-surface) 0 2px,var(--cp-border-strong) 2px 4px)}
+.addTypes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.addWhere{gap:8px}
+
+@media(pointer:coarse){.editStatus .dragKeys{display:none}}
+@media(max-height:750px),(max-width:1000px){
+  .app[data-editor=model]{grid-template-columns:minmax(0,1fr) 288px}
+  .editPanel{gap:12px;padding:12px 14px 16px}
+  .editPanel>section{gap:8px}
+  .editPanel>section+section{padding-top:12px}
+  .editPanel .elementType{top:-12px}
+  .editHeader{padding:8px 12px;gap:6px}
+  .editTitle{margin-right:4px}
+  .editTitle h2{font-size:18px}
+}
+@media(max-width:750px){
+  .editHeader .editTitle{display:none}
+}
+@media(max-width:720px) and (orientation:portrait){
+  .app[data-editor=model]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  .editHeader{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;padding:8px}
+  .editHeader select{width:100%}
+  .editHeader:not(:has(select)){grid-template-columns:1fr auto auto auto}
+  .editHeader:not(:has(select)) .iconButton:first-of-type{grid-column:2}
+  .editHeader .editView{grid-row:2;grid-column:1/-1;margin:0}
+  .editHeader .editView button{flex:1;min-height:34px;padding:5px}
+  .editHeader .finishEditing{margin-left:0;padding-inline:14px}
+  .editPanel{grid-row:3;grid-column:1;max-height:46dvh;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-left:0;border-top:1px solid var(--cp-border)}
+  .editPanel .elementType{top:-10px}
+  .lookTools{left:8px;top:8px}
+  .mapZoom{right:8px;top:8px}
+  .mapZoom button{width:36px}
+  .editSurface .lookTools button{padding-inline:9px}
+  .editSurface .pv-north{top:58px;right:8px}
+  .editStatus,.editSurface[data-view=plan] .editStatus{bottom:8px;max-width:calc(100% - 16px);padding:6px 10px;font-size:12px}
+  .editSurface[data-view=plan] .pv-scale{display:none}
+  .editPanel .glassPicker button{flex-direction:row}
+  .glassPicker i{width:22px}
+  .app[data-editor=model]>.viewport .joystick{bottom:56px;left:10px}
+}

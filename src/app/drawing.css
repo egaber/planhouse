@@ -1,0 +1,58 @@
+/* The drawing on the first page, on the cards and in the three steps. */
+.ph-art{
+  --paper:#fffefa;--ink:#3a3027;--soft-ink:#8d8172;--cut:#4a3a28;
+  --wall:#f4efe6;--oak:#e6d3b5;--tile:#e9e6df;--rug:#f6f2ea;--wood:#cda878;--linen:#ece5d9;--white:#fbf9f5;--stone:#d9d3c8;--dark:#5b534a;--leaf:#93a584;--slab:#d8cfc1;--glass:rgb(168 196 200/.28);
+  --light:white;--shade:#4a3520;--under:.17;
+  display:block;width:100%;height:100%;overflow:visible;
+}
+html[data-theme=dark] .ph-art{
+  --paper:#393632;--ink:#e6dac6;--soft-ink:#a39782;--cut:#dcc198;
+  --wall:#69625a;--oak:#6b563d;--tile:#5b5751;--rug:#7a7268;--wood:#a37c4e;--linen:#8a8175;--white:#989084;--stone:#76705f;--dark:#2a2724;--leaf:#6f8263;--slab:#4d4740;--glass:rgb(190 214 220/.13);
+  --light:#cbbfae;--shade:#15100a;--under:.44;
+}
+.ph-art path,.ph-art circle{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.ph-sheet{fill:var(--paper);stroke:color-mix(in srgb,var(--ink) 16%,var(--paper));stroke-width:1}
+.ph-shade{fill:var(--shade);opacity:var(--under)}
+.ph-drawing path{fill:none;stroke:var(--ink)}
+.ph-drawing .fine{stroke-width:.8;stroke:color-mix(in srgb,var(--ink) 72%,var(--paper))}
+.ph-drawing .hair{stroke-width:.6;stroke:var(--soft-ink)}
+.ph-drawing .paper{fill:var(--paper)}
+.ph-drawing .poche{fill:var(--cut);stroke:var(--cut);stroke-width:.8}
+.ph-drawing text{fill:var(--soft-ink);paint-order:stroke;stroke:var(--paper);stroke-width:.14px;font-family:"Segoe UI Variable Small","Segoe UI",system-ui,sans-serif;font-weight:600;letter-spacing:.04em;text-anchor:middle}
+.ph-guides{fill:none;stroke:var(--soft-ink);stroke-width:1;stroke-dasharray:2 5}
+.ph-art .top{fill:color-mix(in srgb,var(--m) 62%,var(--light))}
+.ph-art .lit{fill:color-mix(in srgb,var(--m) 86%,var(--light))}
+.ph-art .dim{fill:color-mix(in srgb,var(--m) 82%,var(--shade))}
+.ph-art .top.cut{fill:var(--cut);stroke:var(--cut);stroke-width:1}
+.ph-art .ink{fill:none;stroke:var(--ink);stroke-width:.7}
+.ph-art .ink.fine{stroke-width:.5;opacity:.7}
+.ph-m-wall,.ph-m-sill{--m:var(--wall)}.ph-m-wood{--m:var(--wood)}.ph-m-linen{--m:var(--linen)}.ph-m-white{--m:var(--white)}
+.ph-m-stone{--m:var(--stone)}.ph-m-dark,.ph-m-frame{--m:var(--dark)}.ph-m-slab{--m:var(--slab)}
+.ph-art .ph-m-glass path{fill:var(--glass)}.ph-art .ph-m-glass .ink{fill:none;stroke-width:.5}
+.ph-m-leaf circle{fill:var(--leaf);stroke:var(--ink);stroke-width:.6}
+.ph-f-oak{fill:var(--oak)}.ph-f-tile{fill:var(--tile)}
+.ph-f-rug{fill:var(--rug);stroke:color-mix(in srgb,var(--ink) 40%,var(--paper));stroke-width:.5}
+.ph-joints{fill:none;stroke:var(--ink);stroke-width:.4;opacity:.22}
+.ph-swings{fill:none;stroke:var(--ink);stroke-width:.6;opacity:.6}
+.ph-shadows{fill:var(--shade);opacity:.17}
+
+/* First the lines appear, then the paper leans back, then the house rises from it. */
+div.ph-art{position:relative}
+div.ph-art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ph-tilt{transform:var(--corner);animation:ph-tilt 1.7s cubic-bezier(.62,0,.2,1) 2s backwards}
+.ph-rise{transform:translateY(calc(0px - var(--lift)));animation:ph-rise-up 1.7s cubic-bezier(.45,0,.12,1) 3.300s backwards}
+.ph-late{animation:ph-appear 1.200s ease-out 3.700s backwards}
+.ph-guides{animation:ph-appear .8s ease-out 4.700s backwards}
+.ph-sheet-lines>g{animation:ph-appear .7s ease-out backwards}
+.ph-sheet-lines>g:nth-child(2){animation-delay:.25s}.ph-sheet-lines>g:nth-child(3){animation-delay:.6s}.ph-sheet-lines>g:nth-child(4){animation-delay:.9s}.ph-sheet-lines>g:nth-child(5){animation-delay:1.150s}
+@keyframes ph-appear{from{opacity:0}}
+@keyframes ph-tilt{from{transform:var(--above)}}
+@keyframes ph-rise-up{from{opacity:0;transform:none}30%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ph-art :is(g,path),.ph-rise{animation:none!important}}
+
+/* The steps: sheets on a table, and what was found on them */
+.ph-faint{opacity:.45}
+.ph-drawing .ph-found{fill:color-mix(in srgb,var(--cp-accent) 26%,transparent);stroke:var(--cp-accent);stroke-width:1.4}
+.ph-drawing .ph-found-window{fill:rgb(70 134 158/.3);stroke:#4686a0;stroke-width:1.4}
+.ph-drawing .ph-found-door{stroke:#5f8a52;stroke-width:1.6}
+.ph-handle{fill:var(--paper);stroke:var(--cp-accent);stroke-width:1.4}

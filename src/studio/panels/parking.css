@@ -1,0 +1,50 @@
+/* Cars on the plan, and the free space around the one in hand. */
+.parkMap{display:block;width:100%;max-height:min(46dvh,380px);border:1px solid var(--cp-border);border-radius:12px;background:var(--cp-surface-soft);touch-action:none;user-select:none;outline:0}
+.parkMap:focus-visible{outline:2px solid var(--cp-accent);outline-offset:2px}
+.parkMap text{text-anchor:middle;font-weight:600;fill:var(--cp-text-muted);pointer-events:none;font-variant-numeric:tabular-nums}
+.parkGround{fill:color-mix(in srgb,var(--cp-success) 9%,var(--cp-surface-soft))}
+.parkPaved{fill:color-mix(in srgb,var(--cp-text) 9%,var(--cp-surface))}
+.parkHouse{fill:var(--cp-surface)}
+.parkWall{fill:var(--cp-text-soft)}
+.parkDoor{fill:none;stroke:var(--cp-accent)}
+.parkBay{fill:none;stroke:var(--cp-border-strong);stroke-dasharray:.16 .1;cursor:pointer}
+.parkBay.free{fill:color-mix(in srgb,var(--cp-surface) 55%,transparent)}
+.parkBay.free:hover{fill:var(--cp-accent-soft);stroke:var(--cp-accent)}
+.parkPlus{stroke:var(--cp-text-soft);stroke-linecap:round;fill:none;pointer-events:none}
+.parkCar{cursor:grab}
+.parkMap:active .parkCar{cursor:grabbing}
+.parkCar>rect{fill:var(--cp-surface);stroke:var(--cp-text)}
+.parkCar path{fill:var(--cp-text-muted)}
+.parkCar[data-active=true]>rect{fill:var(--cp-accent);stroke:var(--cp-accent)}
+.parkCar[data-active=true] path{fill:var(--cp-accent-fg)}
+.parkCar[data-stuck=true]>rect{stroke:var(--cp-danger)}
+.parkGap path{fill:none;stroke:var(--cp-success);stroke-linecap:round}
+.parkGap[data-room=tight] path{stroke:var(--cp-warning)}
+.parkGap[data-room=blocked] path{stroke:var(--cp-danger)}
+.parkGap rect{fill:var(--cp-surface);stroke:none}
+.parkMap .parkGap text{fill:var(--cp-text)}
+.parkList{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:6px}
+.parkList button{display:grid;gap:1px;padding:7px 10px;min-height:44px;text-align:start;font-size:13px;font-weight:600;border:1px solid var(--cp-border);border-radius:10px;background:var(--cp-surface);color:var(--cp-text);cursor:pointer}
+.parkList button[aria-pressed=true]{border-color:var(--cp-accent);background:var(--cp-accent-soft)}
+.parkList span{font-size:11px;font-weight:400;color:var(--cp-text-muted)}
+.parkList .parkAdd{display:flex;align-items:center;justify-content:center;gap:6px;border-style:dashed;color:var(--cp-accent)}
+.parkList svg.lucide,.parkActions svg.lucide{width:15px;height:15px}
+.parkModel{display:flex;gap:8px}
+.parkModel select{flex:1;min-width:0;padding:6px 8px;min-height:38px;background:var(--cp-surface);color:var(--cp-text);border:1px solid var(--cp-border);border-radius:.625rem;font-size:14px}
+.parkModel button,.parkActions button{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 10px;min-height:38px;font-size:12.5px;font-weight:600;border:1px solid var(--cp-border);border-radius:.625rem;background:var(--cp-bg-elevated);color:var(--cp-text);cursor:pointer}
+.parkSize{font-size:13px;line-height:1.45}
+.parkSize span{display:block;font-size:12px;color:var(--cp-text-muted)}
+.parkMoves{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 14px}
+.parkMoves .stepChoice{max-width:none;display:flex}
+.parkTurn{display:flex;gap:6px}
+.parkTurn button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:34px;font-size:12px;font-weight:600;border:1px solid var(--cp-border);border-radius:9px;background:var(--cp-surface);color:var(--cp-text);cursor:pointer}
+.parkTurn svg.lucide{width:15px;height:15px}
+.parkFacts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0}
+.parkFacts div{padding:6px 8px;border-radius:9px;background:var(--cp-surface-soft)}
+.parkFacts dt{font-size:11px;color:var(--cp-text-muted)}
+.parkFacts dd{margin:0;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.parkFacts div[data-room=tight] dd{color:color-mix(in oklab,var(--cp-warning) 60%,var(--cp-text))}
+.parkFacts div[data-room=blocked] dd{color:var(--cp-danger)}
+.parkActions{display:flex;flex-wrap:wrap;gap:8px}
+.parkActions button{flex:1}
+.parkActions button:disabled{opacity:.5}

@@ -1,0 +1,77 @@
+/* Shared by Kitchen, Living and Dining. */
+.app .arrTool{display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
+.arrTool>*{flex:none;min-width:0}
+.arrTool .kitchenTitle>div:first-child{min-width:0;margin-right:auto}
+.app .arrTool .kitchenTitle span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arrTool :is(button,select){touch-action:manipulation}
+.arrTool .eyebrow{color:var(--cp-text-muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.arrWhich{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;font-size:12px;font-weight:600}
+.arrWhich select{min-width:0;min-height:36px;padding:4px 8px;font:inherit;font-size:13px;color:var(--cp-text);background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:.625rem}
+.app .arrTabs{display:flex;width:100%}
+.app .arrTabs button{flex:1;min-height:34px;font-size:12.5px;white-space:nowrap}
+
+.arrMissing{display:grid;justify-items:center;gap:10px;padding:26px 18px;border:1px dashed var(--cp-border-strong);border-radius:12px;text-align:center}
+.arrMissing>svg.lucide{width:30px;height:30px;color:var(--cp-text-muted);stroke-width:1.4}
+.arrMissing p{font-size:14px;font-weight:600;line-height:1.45}
+.arrMissing small{font-size:12px;line-height:1.5;color:var(--cp-text-muted)}
+.arrMissing .primary{max-width:100%}
+.arrMissing .primary span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arrTool .arrPlain{min-height:32px;padding:4px 10px;font-size:12px;font-weight:600}
+.arrTool .arrLink{padding:0;min-height:24px;border:0;background:none;color:var(--cp-accent);font:inherit;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+.app .arrTool .arrChoice{display:grid;grid-template-columns:none;gap:4px;margin:0}
+.arrChoice .wallJump{justify-self:start}
+.app .arrTool .arrChoice .seg button{padding-inline:4px;letter-spacing:-.01em}
+.arrTool [aria-disabled=true]{opacity:.45;cursor:default}
+.arrTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px}
+.arrTiles button{display:grid;justify-items:center;align-content:center;gap:4px;min-height:56px;padding:6px 4px;font-size:11.5px;font-weight:600;line-height:1.25;color:var(--cp-text);background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:10px}
+.arrTiles button:hover:not([aria-disabled=true]){border-color:var(--cp-border-strong)}
+.arrTiles button[aria-pressed=true]{color:var(--cp-accent);border-color:var(--cp-accent);background:var(--cp-accent-soft)}
+.arrTiles svg{width:36px;height:24px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;color:var(--cp-text-muted)}
+.arrTiles [aria-pressed=true] svg{color:inherit}
+.arrTiles svg .on{fill:color-mix(in srgb,currentColor 18%,transparent)}
+
+.arrRows{display:grid;gap:10px}
+.arrRows>*{min-width:0}
+
+.arrCount{display:grid;grid-template-columns:minmax(0,1fr) 32px 28px 32px;align-items:center;font-size:12px;font-weight:600}
+.arrCount small{display:block;font-size:11px;font-weight:500;color:var(--cp-text-muted)}
+.arrCount output{text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+.arrCount button{display:grid;place-items:center;width:32px;height:32px;padding:0}
+.arrCount svg.lucide{width:15px;height:15px}
+.arrTool .setback label{font-size:12px}
+
+.arrMap{display:block;width:100%;max-height:min(300px,36dvh);border-radius:12px;background:var(--cp-surface-soft);user-select:none;-webkit-user-select:none}
+.arrMap[tabindex]{cursor:default;touch-action:none}
+.arrMap[tabindex]:focus-visible{outline:2px solid var(--cp-accent);outline-offset:2px}
+.arrMap text{font-family:inherit;font-weight:650;text-anchor:middle;fill:var(--cp-text);stroke:var(--cp-surface);stroke-linejoin:round;paint-order:stroke;font-variant-numeric:tabular-nums;pointer-events:none}
+.arrSpan path{fill:none;stroke:var(--cp-accent);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.arrSpan text{fill:var(--cp-accent)}
+.arrSpan[data-tight=true] path{stroke:var(--cp-danger);stroke-width:1.6}
+.arrSpan[data-tight=true] text{fill:var(--cp-danger)}
+.arrHint{display:grid;align-items:center;min-height:51px;padding:8px 10px;border-radius:10px;background:var(--cp-surface-soft);font-size:12px;line-height:1.45;color:var(--cp-text-muted)}
+.arrHint[data-tight=true]{background:color-mix(in srgb,var(--cp-warning) 14%,var(--cp-surface));color:var(--cp-text)}
+.tableGaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;margin:0;font-size:12px;font-variant-numeric:tabular-nums}
+.tableGaps div{display:flex;justify-content:space-between;gap:8px;min-width:0}
+.tableGaps dt{color:var(--cp-text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tableGaps dd{margin:0;font-weight:600;white-space:nowrap}
+.tableGaps [data-tight=true] dd{color:var(--cp-danger)}
+.app .arrTool .stairNote{margin:0;font-size:12px;line-height:1.5}
+.app .arrTool .stairViews{margin:0;padding-top:12px}
+.app .arrTool .stairViews button{gap:2px;padding-inline:2px;font-size:11.5px;white-space:nowrap}
+
+@media(max-width:850px) and (orientation:portrait),(max-height:670px) and (orientation:landscape){
+  .app .arrTool{gap:8px}
+  .app .arrTool .kitchenTitle>div:first-child{display:block}
+  .app .arrTabs button{min-height:30px}
+  .arrMap{max-height:min(210px,25dvh)}
+  .arrTiles button{min-height:46px;padding:4px 2px;font-size:11px}
+  .arrTiles svg{height:20px}
+  .arrMissing{padding:16px 12px}
+}
+@media(max-width:850px) and (orientation:portrait){
+  /* Leave enough of the picture to see what changes. */
+  .app .kitchenPanel.arrTool{max-height:42dvh}
+  .arrMap{max-height:min(190px,23dvh)}
+}
+@media(max-height:670px) and (orientation:landscape){.arrMap{max-height:min(210px,46dvh)}}

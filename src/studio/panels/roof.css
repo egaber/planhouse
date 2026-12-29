@@ -1,0 +1,7 @@
+
+.app .roofKinds,.app .ridgeWays{display:flex;width:100%}
+.app .roofKinds button,.app .ridgeWays button{flex:1 1 0;display:grid;justify-items:center;align-content:center;gap:4px;min-height:58px;padding:7px 4px 6px;font-size:12.5px;line-height:1.2;touch-action:manipulation}
+.roofKinds svg{width:46px;height:28px}
+.ridgeWays svg{width:54px;height:38px}
+.app .roofTool .toolCard .wallJump{min-height:32px;font-size:13px;letter-spacing:0;text-transform:none;color:var(--cp-text)}
+.roofTool .wallHeading .iconButton{flex:none;width:32px;height:32px;min-width:32px;min-height:32px}

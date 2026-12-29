@@ -1,0 +1,58 @@
+rules_version = '2';
+
+// Everybody reaches the plans under their own user id. What no rule allows is refused,
+// so there is nothing to add for other people, other paths or visitors who are not signed in.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/plans/{plan} {
+      function mine() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function fields(all, required) {
+        return request.resource.data.keys().hasOnly(all) && request.resource.data.keys().hasAll(required);
+      }
+      function text(field, most) {
+        return request.resource.data[field] is string && request.resource.data[field].size() <= most;
+      }
+      function amount(field, most) {
+        return request.resource.data[field] is number && request.resource.data[field] >= 0 && request.resource.data[field] <= most;
+      }
+      // The app cuts everything into pieces of 500 000 bytes.
+      function piece() {
+        return fields(['data'], ['data']) && request.resource.data.data is bytes && request.resource.data.data.size() <= 500000;
+      }
+      function entry() {
+        let needed = ['name', 'address', 'created', 'updated', 'floors', 'area', 'revision', 'house', 'parts'];
+        return fields(needed.concat(['cover']), needed)
+          && text('name', 200) && text('address', 300)
+          && (!('cover' in request.resource.data) || text('cover', 64))
+          && amount('created', 100000000000000) && amount('updated', 100000000000000)
+          && amount('floors', 200) && amount('area', 1000000)
+          && request.resource.data.revision is int && request.resource.data.revision >= 0
+          && request.resource.data.house is int && request.resource.data.house >= 0
+          && request.resource.data.parts is list && request.resource.data.parts.size() <= 40;
+      }
+
+      allow read, delete: if mine();
+      allow create, update: if mine() && entry();
+
+      match /parts/{part} {
+        allow read, delete: if mine();
+        allow create, update: if mine() && piece();
+      }
+      match /files/{file} {
+        allow read, delete: if mine();
+        allow create, update: if mine()
+          && fields(['type', 'size', 'chunks', 'ready'], ['type', 'size', 'chunks', 'ready'])
+          && text('type', 100) && amount('size', 40000000)
+          && request.resource.data.chunks is int && amount('chunks', 80)
+          && request.resource.data.ready is bool;
+
+        match /chunks/{chunk} {
+          allow read, delete: if mine();
+          allow create, update: if mine() && piece();
+        }
+      }
+    }
+  }
+}

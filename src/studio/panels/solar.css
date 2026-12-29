@@ -1,0 +1,23 @@
+
+.app .sunTool .toolCard .seg{display:flex;width:100%}
+.app .sunTool .toolCard .seg button{flex:1 1 auto;min-height:34px;font-size:12.5px;touch-action:manipulation}
+.app .sunTool .stairViews{display:flex;gap:6px;padding:0;border:0}
+.app .sunTool .stairViews button{flex:1 1 auto;min-height:34px;padding-inline:4px;white-space:nowrap}
+.sunFilm{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:8px}
+.sunFilm .iconButton{width:36px;height:36px;min-width:36px;min-height:36px}
+.sunNow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px}
+.sunDial{display:block;width:100%;max-width:156px;margin:0 auto;cursor:grab;touch-action:none;user-select:none;border-radius:50%}
+.sunDial:active{cursor:grabbing}
+.sunDial:focus-visible{outline:2px solid var(--cp-accent);outline-offset:1px}
+.sunDial text{font-size:10.5px;font-weight:650;fill:var(--cp-text-muted)}
+.sunDial .sunNorth{fill:var(--cp-accent);font-size:12.5px;font-weight:750}
+.sunNow dl{display:grid;grid-template-columns:auto auto;gap:7px 10px;margin:0;white-space:nowrap}
+.sunNow dt{color:var(--cp-text-muted)}
+.sunNow dd{margin:0;font-weight:600;text-align:right}
+.sunNow .noSun{grid-column:1/-1;color:var(--cp-accent);text-align:center}
+.app .sunPlace{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:40px;padding:6px 12px;border:1px solid var(--cp-border);border-radius:12px;background:var(--cp-surface);font-size:12.5px;text-align:start}
+.sunPlace svg.lucide{width:16px;height:16px;color:var(--cp-text-muted)}
+.sunPlace span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sunPlace b{font-weight:600;color:var(--cp-accent)}
+/* The light in the picture is what this tool is about. */
+@media(max-width:850px) and (orientation:portrait){.app .kitchenPanel.sunTool{max-height:clamp(202px,36dvh,420px)}}

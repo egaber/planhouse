@@ -1,0 +1,19 @@
+.pergolaMap{display:block;width:100%;max-height:190px;border-radius:12px;background:color-mix(in srgb,var(--cp-success) 11%,var(--cp-surface-soft))}
+.pergolaGround{fill:color-mix(in srgb,var(--cp-text) 10%,var(--cp-surface))}
+.pergolaWater{fill:#7cc0da}
+.pergolaHouse{fill:var(--cp-surface)}
+.pergolaWalls{fill:var(--cp-text)}
+.pergolaShade path{fill:color-mix(in srgb,var(--cp-accent) 24%,transparent);stroke:var(--cp-accent);stroke-width:.07}
+.pergolaShade .pergolaSlat{stroke-width:.05;opacity:.6}
+.pergolaShade .pergolaPost{fill:var(--cp-accent)}
+.pergolaShade[data-on=false] path{fill:none;stroke-dasharray:.25 .18;opacity:.75}
+.pergolaShade[data-on=false] .pergolaSlat{display:none}
+.pergolaTool .hidePergola{min-height:36px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;font-size:13px}
+.pergolaTool .hidePergola svg{width:16px;height:16px}
+/* On low screens one section at a time. */
+@media(max-height:820px),(max-width:850px) and (orientation:portrait){
+  .app .pergolaTool [data-shown=false]{display:none}
+  .app .pergolaTool [data-shown=true]{display:grid}
+  .pergolaMap{max-height:110px}
+}
+@media(max-width:850px) and (orientation:portrait),(max-height:670px) and (orientation:landscape){.pergolaMap{max-height:84px}}

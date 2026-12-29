@@ -1,0 +1,39 @@
+{
+  "name": "planhouse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turns pictures of floor plans into a furnished house you can walk through.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "test": "tsx --test \"tests/*.test.ts\"",
+    "build": "npm run check && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:browser": "node tests/browser.mjs",
+    "test:motion": "node tests/motion.mjs"
+  },
+  "dependencies": {
+    "firebase": "13.5.1",
+    "lucide-react": "0.468.0",
+    "onnxruntime-web": "1.31.1",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "three": "0.180.0",
+    "three-gpu-pathtracer": "0.0.24",
+    "three-mesh-bvh": "0.9.4"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.180.0",
+    "@vitejs/plugin-react": "4.7.0",
+    "fake-indexeddb": "6.2.9",
+    "playwright-core": "1.58.2",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  }
+}

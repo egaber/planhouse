@@ -1,0 +1,7 @@
+.app .livingPanel .kitchenTitle h2{line-height:1.25}
+.livingPanel .arrTiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seatMap .faceMark{fill:none;stroke:var(--cp-accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.app .arrTool .screenKeys{display:flex;width:100%}
+.app .arrTool .screenKeys button{flex:1;min-height:34px;padding:4px 6px;gap:6px;font-size:12px;white-space:nowrap}
+.screenKeys svg.lucide{width:15px;height:15px}
+.screenKeys[aria-busy=true]{border-color:var(--cp-accent)}

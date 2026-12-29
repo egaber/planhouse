@@ -1,0 +1,59 @@
+.app .kitchenPanel.finishesPanel{
+  display:flex;flex-direction:column;align-items:stretch;gap:18px;min-height:0;overflow:auto;padding:0 20px 18px 6px;scroll-padding-top:72px
+}
+.finishesPanel>*{flex:none}
+.finishesPanel .kitchenTitle{position:sticky;top:0;z-index:1;margin:0 0 -6px -6px;padding:8px 0 8px 6px;background:var(--paper,var(--cp-bg-elevated))}
+.finishesPanel .kitchenTitle>div:first-child{display:block;min-width:0}
+.finishesPanel .kitchenTitle span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.finishesPanel>p{font-size:12.5px;line-height:1.5;color:var(--cp-text-muted)}
+.finishesPanel>p button{display:inline-flex;align-items:center;gap:3px;min-height:24px;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--cp-accent)}
+.finishGroup{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.finishHead{display:flex;align-items:center;gap:8px;min-width:0;min-height:26px}
+.finishHead h3,.finishView{flex:none;font-size:13px;font-weight:600;letter-spacing:0;line-height:1.3;color:var(--cp-text)}
+.finishHead span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--cp-text-muted);font-variant-numeric:tabular-nums}
+.finishView,.finishMore{display:inline-flex;align-items:center;gap:3px;min-height:26px;padding:0;border:0;background:none}
+.finishMore{flex:none;margin-inline-start:auto;font-size:12px;font-weight:600;color:var(--cp-accent)}
+.finishesPanel :is(.finishView,.finishMore,p button):hover:enabled{background:none;text-decoration:underline}
+.finishesPanel :is(.finishHead,p) svg.lucide{width:14px;height:14px;color:var(--cp-accent)}
+.finishTiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px}
+.finishTiles button{
+  display:grid;grid-template-rows:auto 1fr;gap:4px;min-width:0;padding:3px 3px 5px;border:1px solid transparent;border-radius:10px;
+  background:none;color:var(--cp-text-muted);font-size:11px;font-weight:550;line-height:1.2;text-align:center;touch-action:manipulation
+}
+.finishTiles button>span:last-child{align-self:center;margin-inline:-3px;overflow:hidden;text-overflow:ellipsis;overflow-wrap:break-word}
+.finishTiles button:hover:enabled{background:var(--cp-surface-soft)}
+.finishTiles button[aria-pressed=true]{color:var(--cp-accent);background:var(--cp-accent-soft);border-color:var(--cp-accent)}
+.finishTiles :is(canvas,img,.wallSample,.stonePhoto){display:block;width:100%;height:clamp(34px,5.4dvh,56px);aspect-ratio:auto;object-fit:cover;border-radius:7px;background-color:var(--cp-surface-soft)}
+.finishTiles .stonePhoto img{height:100%;border-radius:0}
+.wallSample{background:url('../assets/wall-samples.webp') left center/300% 100% no-repeat}
+.wallSample[data-finish=stone]{background-position:center}
+.wallSample[data-finish=concrete]{background-position:right}
+.finishesPanel .tvHeight{margin-top:2px}
+.finishesPanel .editNumber{display:flex;gap:8px;font-size:12px;font-weight:600;color:var(--cp-text-muted)}
+.finishesPanel .editNumber>span+span{display:flex;align-items:center;padding-inline-end:8px;border:1px solid var(--cp-border);border-radius:10px;background:var(--cp-surface)}
+.finishesPanel .editNumber>span+span:focus-within{border-color:var(--cp-accent)}
+.finishesPanel .editNumber input{box-sizing:border-box;padding:4px 0 4px 8px;border:0;outline:none;background:none;color:var(--cp-text);font:inherit;font-size:13px;font-variant-numeric:tabular-nums}
+.finishesPanel .tvHeight .finishFits,.finishFits{grid-column:1/-1;font-size:11.5px;color:var(--cp-text-muted)}
+.finishFloor{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px;margin-inline-start:-6px;border-radius:14px;background:var(--cp-surface-soft)}
+.finishFloor>p,.finishFar{font-size:12px;font-weight:600;color:var(--cp-text-muted)}
+.finishFar{margin-bottom:-6px;padding-top:14px;border-top:1px solid var(--hairline,var(--cp-border))}
+.finishFloor .finishTiles button:hover:enabled{background:var(--cp-surface)}
+.finishFittings{display:grid;gap:14px;padding-top:16px;border-top:1px solid var(--hairline,var(--cp-border))}
+.app .finishFittings .wallChoice{display:block;min-width:0}
+.app[data-appearance=studio] .finishFittings :is(.wallJump,.eyebrow){min-height:26px;padding:0;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--cp-text)}
+.app .finishFittings .seg{flex-wrap:wrap;gap:4px;padding:0;border:0;background:none}
+.finishFittings .seg>.eyebrow{width:100%}
+.app .finishFittings .seg button{flex:1;min-height:34px;font-size:12.5px;white-space:nowrap}
+.app .finishFittings .wallChoice .seg button::before{display:none}
+.finishFittings .railColor{padding-inline:8px;font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-width:850px) and (orientation:portrait){
+  .app .kitchenPanel.finishesPanel{max-height:44dvh;gap:12px;padding:0 16px calc(12px + env(safe-area-inset-bottom))}
+  .finishesPanel .kitchenTitle{margin-bottom:0;padding-block:4px;border-bottom:1px solid var(--hairline,var(--cp-border))}
+  .finishesPanel .kitchenTitle>div:first-child{display:flex;align-items:baseline;gap:8px}
+  .finishFloor{margin-inline:-6px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .app .kitchenPanel.finishesPanel{gap:10px;padding:0 8px 8px}
+  .finishesPanel .kitchenTitle{padding-block:4px}
+  .finishFloor{margin:0;padding:8px}
+}

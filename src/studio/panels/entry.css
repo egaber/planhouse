@@ -1,0 +1,52 @@
+.entryTabs{display:flex;width:100%}
+.app .entryTabs button{flex:1;min-height:34px;font-size:12.5px;white-space:nowrap;touch-action:manipulation}
+.entryPick{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;font-size:12px;font-weight:600}
+.entryPick select{min-width:0;min-height:36px;padding:4px 8px;font:inherit;font-size:13px;color:var(--cp-text);background:var(--cp-surface);border:1px solid var(--cp-border);border-radius:.625rem}
+.entryMissing{display:grid;justify-items:center;gap:10px;padding:28px 20px;border:1px dashed var(--cp-border-strong);border-radius:12px;text-align:center}
+.entryMissing svg.lucide-door-open{width:30px;height:30px;color:var(--cp-text-muted);stroke-width:1.4}
+.entryMissing p{font-size:14px;font-weight:600;line-height:1.45}
+.entryMissing small{font-size:12px;line-height:1.5;color:var(--cp-text-muted)}
+.entryMissing .primary{white-space:nowrap}
+.doorOptions{display:grid;gap:12px;font-size:13px;font-variant-numeric:tabular-nums}
+.doorOptions>*{min-width:0}
+.coverTypes.doorStyles{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.doorStyles button{font-size:12px;padding:6px 0;touch-action:manipulation}
+.coverTypes.doorStyles svg{width:22px;height:32px;stroke-width:1.3;stroke-linejoin:round}
+.doorDrawing{display:block;width:100%;height:clamp(120px,22dvh,190px);padding:6px;border-radius:12px;background:var(--cp-surface-soft)}
+.app .entryTool .doorOptions .seg{display:flex;align-items:center;width:100%}
+.app .entryTool .doorOptions .seg button{flex:1;min-height:32px;font-size:12px;padding:4px;white-space:nowrap;touch-action:manipulation}
+.entryTool :is(.doorOptions,.kitchenFinishes) .eyebrow{color:var(--cp-text-muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.doorOptions .seg>.eyebrow{flex:none;padding:0 6px}
+.doorTurn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.app .entryTool .doorTurn .seg{flex-wrap:wrap;gap:4px}
+.doorTurn .seg>.eyebrow{width:100%;padding:2px 4px 0}
+.doorSize{display:grid;gap:6px}
+.doorSize>small{font-size:12px;color:var(--cp-text-muted)}
+.doorColors{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.doorColors .eyebrow{flex-basis:100%;padding:0}
+.doorColors .eyebrow b{margin-left:4px;color:var(--cp-text);font-weight:600;letter-spacing:0;text-transform:none}
+.doorSwatch{width:28px;height:28px;padding:0;border-radius:50%;border:1px solid var(--cp-border-strong);box-shadow:inset 0 0 0 2px var(--cp-surface);touch-action:manipulation}
+.doorSwatch,.doorSwatch:hover:enabled,.doorSwatch[aria-pressed=true]{background:var(--swatch)}
+.doorSwatch[data-wood],.doorSwatch[data-wood]:hover:enabled,.doorSwatch[data-wood][aria-pressed=true]{background:repeating-linear-gradient(100deg,var(--swatch) 0 3px,color-mix(in srgb,var(--swatch) 76%,#000) 3px 4px,var(--swatch) 4px 7px)}
+.doorSwatch[aria-pressed=true]{outline:2px solid var(--cp-accent);outline-offset:2px;border-color:var(--cp-border-strong)}
+.doorColors .railColor{min-height:30px;padding:0 6px 0 4px;align-self:center}
+.entryLook{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:.625rem;background:var(--cp-accent-soft);font-size:12.5px;line-height:1.4}
+.entryLook button{flex:none;min-height:30px;padding:4px 10px;font-size:12px;font-weight:600}
+.app .entryTool .doorNote{display:block;margin:0;font-size:12px;line-height:1.5}
+.entryLink{padding:0;min-height:24px;border:0;background:none;color:var(--cp-accent);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.app .entryTool .kitchenFinishes{margin:0}
+.entryTool .wallChoice>.eyebrow{display:block;margin-bottom:4px}
+.entryTool .wallChoice>.eyebrow small{font-size:10px;letter-spacing:0;text-transform:none}
+.app .entryTool .entryResult{margin:0}
+.app .entryTool .stairViews{margin:0;padding-top:12px}
+.app .entryTool .stairNote{margin:0;font-size:12.5px;line-height:1.5}
+.entryTool button:disabled{cursor:default}
+@media(max-width:850px) and (orientation:portrait),(max-height:670px) and (orientation:landscape){
+  .app .entryTabs button{min-height:30px}
+  .doorOptions{gap:8px}
+  .doorStyles button{padding:4px 0;font-size:11px}
+  .coverTypes.doorStyles svg{height:26px}
+  .doorDrawing{height:112px}
+  .doorSwatch{width:26px;height:26px}
+  .app .entryTool .doorNote{font-size:11.5px}
+}

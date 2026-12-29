@@ -1,0 +1,3 @@
+.stonePhoto{display:block;overflow:hidden;border-radius:8px;aspect-ratio:4/3}
+.stonePhoto[data-wide]{aspect-ratio:448/210;border-radius:10px}
+.stonePhoto img{display:block;width:100%;height:100%;object-fit:cover}

@@ -1,0 +1,13 @@
+.tableMap .handled{cursor:grab}
+.tableMap .handled[data-held=true]{cursor:grabbing;filter:drop-shadow(0 .06px .08px color-mix(in srgb,var(--cp-text) 40%,transparent))}
+.tableMoves{display:grid;gap:6px}
+.app .arrTool .tableMoves .seg{display:flex;width:100%}
+.app .arrTool .tableMoves .seg button{flex:1;min-height:30px;padding:3px 4px;font-size:12px;white-space:nowrap}
+.tablePad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.tablePad button{display:grid;place-items:center;min-height:36px;padding:0}
+.tablePad svg.lucide{width:16px;height:16px}
+@media(max-width:850px) and (orientation:portrait),(max-height:670px) and (orientation:landscape){
+  .tableMoves{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center}
+  .tablePad{gap:4px}
+  .tablePad button{min-height:32px}
+}

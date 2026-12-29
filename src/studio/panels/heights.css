@@ -1,0 +1,12 @@
+.app .heightFloors{display:flex;width:100%}
+.app .heightFloors button{flex:1;min-height:32px;padding:4px 6px;font-size:12.5px;touch-action:manipulation}
+.heightsTool .toolCard{gap:8px}
+.heightsTool .toolCard .wallHeading{min-height:28px}
+.heightsTool .toolCard .wallHeading [role=switch]{background:none}
+.heightsTool .toolCard .wallHeading b{font-weight:550}
+.heightsTool .measure{grid-template-columns:88px minmax(0,1fr) 62px 18px}
+.app .heightsTool .toolCard .wallJump{min-height:28px;font-size:12px;letter-spacing:0;text-transform:none;color:var(--cp-accent)}
+.sectionDrawing{max-height:232px}
+.heightMatch button{min-height:36px;font-weight:600}
+.heightMatch button:enabled{color:var(--cp-accent)}
+@media(max-width:850px) and (orientation:portrait),(max-height:670px) and (orientation:landscape){.sectionDrawing{max-height:170px}}
